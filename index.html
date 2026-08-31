@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>YART • Teacher's Day Felicitation</title>
+
+<style>
+:root{
+    --bg:#080d1b;
+    --panel:#11192c;
+    --panel2:#17223b;
+    --line:#2b3857;
+    --text:#f5f7ff;
+    --muted:#9eabc7;
+    --accent:#7c5cff;
+    --green:#25d6a2;
+    --danger:#ff5d73;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Segoe UI,Arial,sans-serif;
+    background:
+        radial-gradient(circle at 20% 0%,#20285a,#080d1b 48%);
+    color:var(--text);
+}
+
+/* YART WATERMARK */
+
+.yart{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    user-select:none;
+    z-index:0;
+
+    font-size:clamp(180px,32vw,500px);
+    font-weight:950;
+    letter-spacing:-15px;
+
+    opacity:.035;
+}
+
+/* APP */
+
+.app{
+    position:relative;
+    z-index:1;
+    max-width:1500px;
+    margin:auto;
+    padding:18px;
+}
+
+/* HEADER */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+    border-radius:14px;
+
+    display:grid;
+    place-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #7c5cff,
+        #a98dff
+    );
+
+    font-size:25px;
+    box-shadow:0 10px 30px #0005;
+}
+
+h1{
+    margin:0;
+    font-size:22px;
+}
+
+.subtitle{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+/* BUTTONS */
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.btn{
+    border:1px solid var(--line);
+    background:var(--panel2);
+    color:white;
+    padding:10px 13px;
+    border-radius:10px;
+}
+
+.btn:hover{
+    border-color:#697aa7;
+    transform:translateY(-1px);
+}
+
+.primary{
+    background:var(--accent);
+    border-color:var(--accent);
+}
+
+.green{
+    background:#168c70;
+    border-color:#168c70;
+}
+
+.danger{
+    color:#ff9aaa;
+}
+
+/* LAYOUT */
+
+.layout{
+    display:grid;
+    grid-template-columns:350px minmax(0,1fr) 310px;
+    gap:15px;
+}
+
+.card{
+    background:#0f1729ee;
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 12px 35px #0003;
+}
+
+.cardHead{
+    padding:15px 16px;
+    border-bottom:1px solid var(--line);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cardHead h2{
+    margin:0;
+    font-size:14px;
+}
+
+.content{
+    padding:15px;
+}
+
+/* TEACHER LIST */
+
+.list{
+    max-height:calc(100vh - 210px);
+    overflow-y:auto;
+}
+
+.teacher{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:9px;
+
+    margin-bottom:7px;
+
+    border:1px solid transparent;
+    border-radius:12px;
+
+    background:#151f35;
+
+    cursor:pointer;
+
+    transition:.15s;
+}
+
+.teacher:hover{
+    background:#1d2945;
+    border-color:#405174;
+}
+
+.teacher.current{
+    background:#1d2545;
+    border-color:var(--accent);
+
+    box-shadow:
+        0 0 0 1px #7c5cff33,
+        0 8px 25px #0003;
+}
+
+.teacher.playing{
+    border-color:var(--green);
+}
+
+.teacher.done{
+    opacity:.5;
+}
+
+.photoSmall{
+    width:44px;
+    height:44px;
+    border-radius:10px;
+    object-fit:cover;
+    background:#202b44;
+    border:1px solid #34415f;
+    flex-shrink:0;
+}
+
+.num{
+    width:27px;
+    height:27px;
+    border-radius:8px;
+    background:#25304b;
+
+    display:grid;
+    place-items:center;
+
+    font-size:11px;
+    font-weight:800;
+
+    flex-shrink:0;
+}
+
+.info{
+    min-width:0;
+    flex:1;
+}
+
+.name{
+    font-weight:800;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.song{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:3px;
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.direct{
+    font-size:9px;
+    color:var(--green);
+    margin-top:3px;
+    font-weight:800;
+}
+
+.drag{
+    color:#71809f;
+    cursor:grab;
+}
+
+/* MAIN */
+
+.now{
+    min-height:600px;
+    padding:26px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.eyebrow{
+    color:var(--green);
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:900;
+}
+
+.currentPhoto{
+    display:none;
+
+    width:170px;
+    height:170px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:4px solid var(--accent);
+
+    margin-top:18px;
+
+    box-shadow:0 15px 45px #0007;
+}
+
+.currentName{
+    font-size:clamp(35px,5vw,70px);
+    font-weight:900;
+    line-height:1.02;
+    margin:15px 0 7px;
+}
+
+.currentRole{
+    color:var(--muted);
+    font-size:18px;
+}
+
+/* SONG */
+
+.songBox{
+    margin-top:25px;
+    padding:18px;
+
+    background:#121c32;
+
+    border:1px solid var(--line);
+
+    border-radius:15px;
+}
+
+.songTitle{
+    font-size:19px;
+    font-weight:800;
+}
+
+.audioName{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.progress{
+    height:8px;
+    margin:20px 0 8px;
+
+    background:#29344e;
+
+    border-radius:99px;
+
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--accent),
+            var(--green)
+        );
+}
+
+.times{
+    display:flex;
+    justify-content:space-between;
+
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* CONTROLS */
+
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:18px;
+}
+
+.circle{
+    width:54px;
+    height:54px;
+
+    border-radius:50%;
+
+    border:1px solid var(--line);
+
+    background:#202c48;
+    color:white;
+
+    font-size:19px;
+}
+
+.play{
+    width:70px;
+    height:70px;
+
+    background:var(--accent);
+
+    border-color:var(--accent);
+
+    font-size:25px;
+}
+
+.next{
+    background:var(--green);
+    color:#061c17;
+
+    border:0;
+
+    padding:15px 23px;
+
+    border-radius:12px;
+
+    font-weight:900;
+
+    margin-left:8px;
+}
+
+.volume{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    margin-top:14px;
+}
+
+.volume input{
+    width:150px;
+    accent-color:var(--accent);
+}
+
+.status{
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:12px;
+}
+
+kbd{
+    background:#202b44;
+    border:1px solid #3b4968;
+    padding:2px 5px;
+    border-radius:5px;
+}
+
+/* NEXT */
+
+.nextCard{
+    background:#151f35;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+}
+
+.nextLabel{
+    font-size:11px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.nextName{
+    font-size:20px;
+    font-weight:900;
+    margin-top:7px;
+}
+
+/* FORMS */
+
+label{
+    display:block;
+    font-size:11px;
+    color:var(--muted);
+    margin:11px 0 5px;
+}
+
+input{
+    font-family:inherit;
+}
+
+.fields input[type="text"],
+.fields input[type="number"]{
+    width:100%;
+    padding:10px;
+
+    border-radius:9px;
+
+    border:1px solid var(--line);
+
+    background:#0b1221;
+
+    color:white;
+
+    outline:none;
+}
+
+.fields input:focus{
+    border-color:var(--accent);
+}
+
+.file{
+    width:100%;
+    padding:9px;
+
+    border:1px dashed #4a5a7f;
+
+    border-radius:9px;
+
+    color:var(--muted);
+
+    background:#0b1221;
+}
+
+/* TRIM */
+
+.trim{
+    margin-top:12px;
+
+    padding:12px;
+
+    border:1px solid var(--line);
+
+    border-radius:10px;
+
+    background:#10192c;
+}
+
+.trimTitle{
+    font-size:12px;
+    font-weight:900;
+    margin-bottom:9px;
+}
+
+.trimRow{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.trimRow span{
+    display:block;
+    font-size:10px;
+    color:var(--muted);
+    margin-bottom:4px;
+}
+
+.trimRow input{
+    width:100%;
+    padding:8px;
+
+    border-radius:7px;
+
+    border:1px solid var(--line);
+
+    background:#0b1221;
+    color:white;
+}
+
+/* STAGE */
+
+.stage{
+    position:fixed;
+    inset:0;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    background:#050810;
+
+    z-index:100;
+
+    padding:30px;
+}
+
+.stage.show{
+    display:flex;
+}
+
+.stageInner{
+    width:90%;
+    max-width:1100px;
+}
+
+.stageSmall{
+    color:var(--green);
+    font-size:14px;
+    letter-spacing:5px;
+    font-weight:900;
+}
+
+.stagePhoto{
+    display:none;
+
+    width:220px;
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid var(--accent);
+
+    margin:25px auto 10px;
+
+    box-shadow:0 20px 70px #0008;
+}
+
+.stageName{
+    font-size:clamp(55px,9vw,125px);
+    font-weight:950;
+    line-height:1;
+    margin:25px 0;
+}
+
+.stageRole{
+    font-size:clamp(20px,3vw,36px);
+    color:#aab7d2;
+}
+
+.stageSong{
+    margin-top:45px;
+    font-size:18px;
+}
+
+.closeStage{
+    position:fixed;
+    top:18px;
+    right:20px;
+
+    padding:10px 14px;
+
+    border:1px solid var(--line);
+    border-radius:10px;
+
+    background:#20283a;
+    color:white;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    background:#0009;
+
+    z-index:150;
+
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modalBox{
+    width:min(600px,100%);
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    background:#11182b;
+
+    border:1px solid var(--line);
+
+    border-radius:16px;
+
+    padding:20px;
+}
+
+.modalBox h2{
+    margin-top:0;
+}
+
+.modalActions{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:15px;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+
+    left:50%;
+    bottom:20px;
+
+    transform:translateX(-50%);
+
+    background:#18233b;
+
+    border:1px solid var(--line);
+
+    padding:11px 16px;
+
+    border-radius:10px;
+
+    display:none;
+
+    z-index:200;
+
+    box-shadow:0 10px 30px #0005;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+    .layout{
+        grid-template-columns:320px 1fr;
+    }
+
+    .right{
+        grid-column:1/-1;
+    }
+}
+
+@media(max-width:750px){
+
+    .layout{
+        grid-template-columns:1fr;
+    }
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .now{
+        min-height:500px;
+    }
+
+    .list{
+        max-height:400px;
+    }
+
+    .currentPhoto{
+        width:135px;
+        height:135px;
+    }
+
+    .stagePhoto{
+        width:150px;
+        height:150px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="yart">YART</div>
+
+
+<div class="app">
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="brand">
+
+        <div class="logo">
+            🎓
+        </div>
+
+        <div>
+
+            <h1>
+                Teacher's Day • Felicitation
+            </h1>
+
+            <div class="subtitle">
+                YART • One-click stage control
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="actions">
+
+        <button
+            class="btn primary"
+            id="addBtn">
+            ＋ Add Teacher
+        </button>
+
+        <button
+            class="btn"
+            id="stageBtn">
+            🖥 Stage Mode
+        </button>
+
+        <button
+            class="btn"
+            id="exportBtn">
+            Export
+        </button>
+
+        <button
+            class="btn"
+            id="importBtn">
+            Import
+        </button>
+
+        <button
+            class="btn danger"
+            id="resetBtn">
+            Reset
+        </button>
+
+        <input
+            id="importFile"
+            type="file"
+            accept=".json"
+            hidden>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="layout">
+
+
+<!-- TEACHER LIST -->
+
+<section class="card">
+
+    <div class="cardHead">
+
+        <h2>
+            PROGRAM SEQUENCE
+        </h2>
+
+        <span
+            class="mini"
+            id="count">
+            0 teachers
+        </span>
+
+    </div>
+
+
+    <div class="content">
+
+        <div
+            class="list"
+            id="teacherList">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PLAYER -->
+
+<section class="card">
+
+<div class="now">
+
+<div>
+
+    <div class="eyebrow">
+        NOW ON STAGE
+    </div>
+
+
+    <img
+        id="currentPhoto"
+        class="currentPhoto"
+        alt="Teacher">
+
+
+    <div
+        class="currentName"
+        id="currentName">
+
+        No teacher added
+
+    </div>
+
+
+    <div
+        class="currentRole"
+        id="currentRole">
+
+        Add teachers to begin.
+
+    </div>
+
+
+    <div class="songBox">
+
+
+        <div
+            class="songTitle"
+            id="songTitle">
+
+            No song selected
+
+        </div>
+
+
+        <div
+            class="audioName"
+            id="audioName">
+
+            Choose a song for this teacher.
+
+        </div>
+
+
+        <div class="progress">
+
+            <div
+                class="bar"
+                id="bar">
+            </div>
+
+        </div>
+
+
+        <div class="times">
+
+            <span id="curTime">
+                0:00
+            </span>
+
+            <span id="duration">
+                0:00
+            </span>
+
+        </div>
+
+
+        <div class="controls">
+
+
+            <button
+                class="circle"
+                id="prevBtn">
+
+                ⏮
+
+            </button>
+
+
+            <button
+                class="circle play"
+                id="playBtn">
+
+                ▶
+
+            </button>
+
+
+            <button
+                class="circle"
+                id="stopBtn">
+
+                ■
+
+            </button>
+
+
+            <button
+                class="next"
+                id="nextBtn">
+
+                NEXT ▶
+
+            </button>
+
+
+        </div>
+
+
+        <div class="volume">
+
+            🔊
+
+            <input
+                id="volume"
+                type="range"
+                min="0"
+                max="1"
+                step=".01"
+                value=".9">
+
+        </div>
+
+
+        <div class="status">
+
+            <kbd>Space</kbd>
+            Play/Pause
+
+            &nbsp;&nbsp;
+
+            <kbd>←</kbd>
+            Previous
+
+            &nbsp;&nbsp;
+
+            <kbd>→</kbd>
+            Next
+
+            <br><br>
+
+            ⚡
+            <b>Tap any teacher in the list</b>
+            to instantly play them.
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RIGHT PANEL -->
+
+<section class="card right">
+
+    <div class="cardHead">
+
+        <h2>
+            UP NEXT
+        </h2>
+
+    </div>
+
+
+    <div class="content">
+
+
+        <div class="nextCard">
+
+            <div class="nextLabel">
+                Next felicitation
+            </div>
+
+
+            <div
+                class="nextName"
+                id="nextName">
+
+                —
+
+            </div>
+
+
+            <div
+                class="mini"
+                id="nextSong">
+
+                —
+
+            </div>
+
+        </div>
+
+
+        <br>
+
+
+        <div class="cardHead"
+             style="padding:10px 0;border:0">
+
+            <h2>
+                EDIT CURRENT TEACHER
+            </h2>
+
+        </div>
+
+
+        <div class="fields">
+
+
+            <label>
+                Teacher Name
+            </label>
+
+            <input
+                type="text"
+                id="editName"
+                placeholder="Teacher name">
+
+
+            <label>
+                Subject / Designation
+            </label>
+
+            <input
+                type="text"
+                id="editRole"
+                placeholder="Physics Department">
+
+
+            <label>
+                Song Title
+            </label>
+
+            <input
+                type="text"
+                id="editSongTitle"
+                placeholder="Song name">
+
+
+            <label>
+                Change Teacher Photo
+            </label>
+
+            <input
+                class="file"
+                id="photoFile"
+                type="file"
+                accept="image/*">
+
+
+            <label>
+                Change Song
+            </label>
+
+            <input
+                class="file"
+                id="songFile"
+                type="file"
+                accept="audio/*">
+
+
+            <div class="trim">
+
+                <div class="trimTitle">
+
+                    ✂️ SONG SECTION
+
+                </div>
+
+
+                <div class="trimRow">
+
+                    <div>
+
+                        <span>
+                            Start seconds
+                        </span>
+
+                        <input
+                            id="startTime"
+                            type="number"
+                            min="0"
+                            step=".1"
+                            value="0">
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            End seconds
+                        </span>
+
+                        <input
+                            id="endTime"
+                            type="number"
+                            min="0"
+                            step=".1"
+                            value="0">
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="mini"
+                    style="margin-top:8px">
+
+                    Example:
+                    <b>35 → 65</b>
+
+                    <br>
+
+                    End <b>0</b> = until song ends.
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn primary"
+                id="saveBtn"
+                style="width:100%;margin-top:13px">
+
+                SAVE TEACHER
+
+            </button>
+
+
+            <button
+                class="btn danger"
+                id="deleteBtn"
+                style="width:100%;margin-top:8px">
+
+                DELETE TEACHER
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<div style="
+text-align:center;
+padding:15px;
+color:#64718d;
+font-size:11px">
+
+YART • Teacher's Day Felicitation Control
+
+</div>
+
+</div>
+
+
+<!-- STAGE -->
+
+<div
+    class="stage"
+    id="stage">
+
+
+    <button
+        class="closeStage"
+        id="closeStage">
+
+        ✕ Exit Stage
+
+    </button>
+
+
+    <div class="stageInner">
+
+        <div class="stageSmall">
+
+            TEACHER'S DAY FELICITATION
+
+        </div>
+
+
+        <img
+            id="stagePhoto"
+            class="stagePhoto"
+            alt="Teacher">
+
+
+        <div
+            class="stageName"
+            id="stageName">
+
+            —
+
+        </div>
+
+
+        <div
+            class="stageRole"
+            id="stageRole">
+
+            —
+
+        </div>
+
+
+        <div
+            class="stageSong"
+            id="stageSong">
+
+            🎵 —
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ADD TEACHER -->
+
+<div
+    class="modal"
+    id="modal">
+
+
+<div class="modalBox">
+
+
+    <h2>
+        Add Teacher
+    </h2>
+
+
+    <div class="fields">
+
+
+        <label>
+            Teacher Name
+        </label>
+
+        <input
+            type="text"
+            id="newName"
+            placeholder="Teacher's name">
+
+
+        <label>
+            Subject / Designation
+        </label>
+
+        <input
+            type="text"
+            id="newRole"
+            placeholder="Subject / Department">
+
+
+        <label>
+            Song Title
+        </label>
+
+        <input
+            type="text"
+            id="newSongTitle"
+            placeholder="Song name">
+
+
+        <label>
+            Teacher Photo
+        </label>
+
+        <input
+            class="file"
+            id="newPhotoFile"
+            type="file"
+            accept="image/*">
+
+
+        <label>
+            Teacher Song
+        </label>
+
+        <input
+            class="file"
+            id="newSongFile"
+            type="file"
+            accept="audio/*">
+
+
+        <div class="trim">
+
+            <div class="trimTitle">
+                ✂️ SONG SECTION
+            </div>
+
+
+            <div class="trimRow">
+
+                <div>
+
+                    <span>
+                        Start seconds
+                    </span>
+
+                    <input
+                        id="newStartTime"
+                        type="number"
+                        min="0"
+                        step=".1"
+                        value="0">
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        End seconds
+                    </span>
+
+                    <input
+                        id="newEndTime"
+                        type="number"
+                        min="0"
+                        step=".1"
+                        value="0">
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="mini"
+                style="margin-top:8px">
+
+                End 0 = full song.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="modalActions">
+
+        <button
+            class="btn"
+            id="cancelAdd">
+
+            Cancel
+
+        </button>
+
+
+        <button
+            class="btn primary"
+            id="createTeacher">
+
+            Add Teacher
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<audio
+    id="audio"
+    preload="auto">
+</audio>
+
+
+<script>
+
+/* =========================================================
+   DATA
+========================================================= */
+
+const STORAGE_KEY =
+    "YART_TEACHERS_DAY_V3";
+
+/* Media is stored in IndexedDB. The rest of the program/data
+   continues to use the existing localStorage structure. */
+const MEDIA_DB = "YART_TEACHERS_DAY_MEDIA_V1";
+const MEDIA_STORE = "program";
+let mediaDB = null;
+
+let teachers =
+    JSON.parse(
+        localStorage.getItem(
+            STORAGE_KEY
+        ) || "[]"
+    );
+
+
+let current = 0;
+
+const audio =
+    document.getElementById("audio");
+
+function openMediaDB(){
+    return new Promise((resolve, reject) => {
+        if(!window.indexedDB){
+            reject(new Error("IndexedDB unavailable"));
+            return;
+        }
+        const request = indexedDB.open(MEDIA_DB, 1);
+        request.onupgradeneeded = function(event){
+            const db = event.target.result;
+            if(!db.objectStoreNames.contains(MEDIA_STORE)){
+                db.createObjectStore(MEDIA_STORE);
+            }
+        };
+        request.onsuccess = function(){
+            mediaDB = request.result;
+            resolve(mediaDB);
+        };
+        request.onerror = function(){
+            reject(request.error);
+        };
+    });
+}
+
+function mediaGet(){
+    return new Promise((resolve, reject) => {
+        if(!mediaDB){ resolve(null); return; }
+        const tx = mediaDB.transaction(MEDIA_STORE, "readonly");
+        const req = tx.objectStore(MEDIA_STORE).get("teachers");
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+function mediaPut(value){
+    return new Promise((resolve, reject) => {
+        if(!mediaDB){ resolve(); return; }
+        const tx = mediaDB.transaction(MEDIA_STORE, "readwrite");
+        const req = tx.objectStore(MEDIA_STORE).put(value, "teachers");
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+    });
+}
+
+function mediaClear(){
+    return new Promise((resolve, reject) => {
+        if(!mediaDB){ resolve(); return; }
+        const tx = mediaDB.transaction(MEDIA_STORE, "readwrite");
+        const req = tx.objectStore(MEDIA_STORE).clear();
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+    });
+}
+
+function makeObjectURL(blob){
+    if(!blob) return "";
+    try{ return URL.createObjectURL(blob); }
+    catch(e){ return ""; }
+}
+
+async function persistMedia(){
+    if(!mediaDB) return;
+    const records = teachers.map(t => ({
+        name:t.name || "",
+        role:t.role || "",
+        songTitle:t.songTitle || "",
+        fileName:t.fileName || "",
+        start:Number(t.start || 0),
+        end:Number(t.end || 0),
+        audioBlob:t.audioBlob || null,
+        photoBlob:t.photoBlob || null
+    }));
+    try{
+        await mediaPut(records);
+    }catch(error){
+        console.error("Media save failed:", error);
+        toast("Could not save song/photo");
+    }
+}
+
+async function restoreMedia(){
+    try{
+        const records = await mediaGet();
+        if(!Array.isArray(records)) return false;
+
+        /* Restore the saved program only when it exists. */
+        teachers = records.map(t => ({
+            name:t.name || "",
+            role:t.role || "",
+            songTitle:t.songTitle || "",
+            fileName:t.fileName || "",
+            start:Number(t.start || 0),
+            end:Number(t.end || 0),
+            audioBlob:t.audioBlob || null,
+            photoBlob:t.photoBlob || null,
+            audioURL:makeObjectURL(t.audioBlob),
+            photoURL:makeObjectURL(t.photoBlob)
+        }));
+
+        /* Keep the existing localStorage copy in sync with the restored data. */
+        save();
+        return true;
+    }catch(error){
+        console.error("Media restore failed:", error);
+        return false;
+    }
+}
+
+
+/* =========================================================
+   HELPER
+========================================================= */
+
+const $ =
+    id =>
+    document.getElementById(id);
+
+
+function save(){
+
+    /*
+       Save settings.
+       Audio/image Object URLs are session based.
+    */
+
+    const data =
+        teachers.map(t => ({
+
+            name:t.name || "",
+
+            role:t.role || "",
+
+            songTitle:t.songTitle || "",
+
+            fileName:t.fileName || "",
+
+            start:Number(t.start || 0),
+
+            end:Number(t.end || 0)
+
+        }));
+
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+    );
+
+    /* Save the actual File/Blob objects separately. */
+    persistMedia();
+}
+
+
+function toast(text){
+
+    const box =
+        $("toast");
+
+    box.textContent =
+        text;
+
+    box.style.display =
+        "block";
+
+
+    clearTimeout(
+        window.toastTimer
+    );
+
+
+    window.toastTimer =
+        setTimeout(
+            () => {
+
+                box.style.display =
+                    "none";
+
+            },
+            2200
+        );
+
+}
+
+
+function formatTime(seconds){
+
+    if(!isFinite(seconds))
+        return "0:00";
+
+
+    seconds =
+        Math.max(
+            0,
+            seconds
+        );
+
+
+    const m =
+        Math.floor(
+            seconds / 60
+        );
+
+
+    const s =
+        Math.floor(
+            seconds % 60
+        );
+
+
+    return (
+        m +
+        ":" +
+        String(s)
+            .padStart(2,"0")
+    );
+
+}
+
+
+function escapeHTML(value){
+
+    return String(value || "")
+        .replace(
+            /[&<>"']/g,
+            c => ({
+                "&":"&amp;",
+                "<":"&lt;",
+                ">":"&gt;",
+                '"':"&quot;",
+                "'":"&#39;"
+            }[c])
+        );
+
+}
+
+
+/* =========================================================
+   SONG RANGE
+========================================================= */
+
+function getRange(teacher){
+
+    let start =
+        Math.max(
+            0,
+            Number(
+                teacher?.start || 0
+            )
+        );
+
+
+    let end =
+        Math.max(
+            0,
+            Number(
+                teacher?.end || 0
+            )
+        );
+
+
+    if(
+        end > 0 &&
+        end <= start
+    ){
+
+        end = 0;
+
+    }
+
+
+    if(
+        audio.duration &&
+        start >= audio.duration
+    ){
+
+        start = 0;
+
+    }
+
+
+    if(
+        audio.duration &&
+        end > audio.duration
+    ){
+
+        end =
+            audio.duration;
+
+    }
+
+
+    return {
+        start,
+        end
+    };
+
+}
+
+
+/* =========================================================
+   TEACHER LIST
+========================================================= */
+
+function renderList(){
+
+    $("count").textContent =
+        teachers.length +
+        (
+            teachers.length === 1
+            ? " teacher"
+            : " teachers"
+        );
+
+
+    const list =
+        $("teacherList");
+
+
+    if(!teachers.length){
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                No teachers added.
+
+                <br><br>
+
+                Click
+                <b>＋ Add Teacher</b>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    list.innerHTML =
+        teachers.map(
+            (teacher,index) => `
+
+            <div
+                class="teacher
+                ${index === current ? "current" : ""}
+                ${index < current ? "done" : ""}"
+                draggable="true"
+                data-index="${index}"
+            >
+
+                <div class="drag">
+                    ☷
+                </div>
+
+
+                <img
+                    class="photoSmall"
+                    src="${teacher.photoURL || ""}"
+                    onerror="this.style.visibility='hidden'"
+                    alt=""
+                >
+
+
+                <div class="num">
+
+                    ${
+                        index < current
+                        ? "✓"
+                        : index + 1
+                    }
+
+                </div>
+
+
+                <div class="info">
+
+                    <div class="name">
+
+                        ${escapeHTML(
+                            teacher.name
+                        )}
+
+                    </div>
+
+
+                    <div class="song">
+
+                        🎵
+                        ${escapeHTML(
+                            teacher.songTitle ||
+                            teacher.fileName ||
+                            "No song"
+                        )}
+
+                    </div>
+
+
+                    <div class="direct">
+
+                        CLICK → PLAY DIRECTLY
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="iconbtn"
+                    title="Edit"
+                    style="
+                    border:0;
+                    background:none;
+                    color:#aab7d2;
+                    font-size:16px;
+                    padding:5px;
+                    ">
+
+                    ✎
+
+                </button>
+
+            </div>
+
+        `
+        ).join("");
+
+
+    /* =====================================================
+       CLICK ANY TEACHER = DIRECT PLAY
+    ===================================================== */
+
+    list
+        .querySelectorAll(".teacher")
+        .forEach(element => {
+
+
+            element.addEventListener(
+                "click",
+                event => {
+
+
+                    /*
+                       If edit button clicked,
+                       don't automatically play.
+                    */
+
+                    if(
+                        event.target.closest(
+                            ".iconbtn"
+                        )
+                    ){
+
+                        return;
+
+                    }
+
+
+                    const index =
+                        Number(
+                            element.dataset.index
+                        );
+
+
+                    current =
+                        index;
+
+
+                    /*
+                       THIS IS THE IMPORTANT
+                       DIRECT PLAY FEATURE
+                    */
+
+                    loadCurrent(true);
+
+
+                    toast(
+                        "▶ " +
+                        teachers[index].name +
+                        " — song started"
+                    );
+
+                }
+            );
+
+
+            /* =================================================
+               DRAG
+            ================================================= */
+
+            element.addEventListener(
+                "dragstart",
+                event => {
+
+                    event.dataTransfer
+                        .setData(
+                            "text/plain",
+                            element.dataset.index
+                        );
+
+                }
+            );
+
+
+            element.addEventListener(
+                "dragover",
+                event => {
+
+                    event.preventDefault();
+
+                }
+            );
+
+
+            element.addEventListener(
+                "drop",
+                event => {
+
+                    event.preventDefault();
+
+
+                    const from =
+                        Number(
+                            event.dataTransfer
+                                .getData(
+                                    "text/plain"
+                                )
+                        );
+
+
+                    const to =
+                        Number(
+                            element.dataset.index
+                        );
+
+
+                    if(
+                        from === to
+                    ){
+
+                        return;
+
+                    }
+
+
+                    const moved =
+                        teachers.splice(
+                            from,
+                            1
+                        )[0];
+
+
+                    teachers.splice(
+                        to,
+                        0,
+                        moved
+                    );
+
+
+                    /*
+                       Keep selected teacher
+                       correct after reorder.
+                    */
+
+                    if(
+                        current === from
+                    ){
+
+                        current =
+                            to;
+
+                    }
+                    else if(
+                        from < current &&
+                        to >= current
+                    ){
+
+                        current--;
+
+                    }
+                    else if(
+                        from > current &&
+                        to <= current
+                    ){
+
+                        current++;
+
+                    }
+
+
+                    save();
+
+                    renderList();
+
+                    loadCurrent(false);
+
+                }
+            );
+
+        });
+
+}
+
+
+/* =========================================================
+   EDIT BUTTON
+========================================================= */
+
+document
+    .getElementById("teacherList")
+    .addEventListener(
+        "click",
+        event => {
+
+            if(
+                event.target.closest(
+                    ".iconbtn"
+                )
+            ){
+
+                const card =
+                    event.target.closest(
+                        ".teacher"
+                    );
+
+
+                if(card){
+
+                    current =
+                        Number(
+                            card.dataset.index
+                        );
+
+
+                    loadCurrent(false);
+
+                }
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   EDITOR
+========================================================= */
+
+function fillEditor(){
+
+    const teacher =
+        teachers[current];
+
+
+    $("editName").value =
+        teacher?.name || "";
+
+
+    $("editRole").value =
+        teacher?.role || "";
+
+
+    $("editSongTitle").value =
+        teacher?.songTitle || "";
+
+
+    $("startTime").value =
+        teacher?.start || 0;
+
+
+    $("endTime").value =
+        teacher?.end || 0;
+
+}
+
+
+/* =========================================================
+   CURRENT PHOTO
+========================================================= */
+
+function updateCurrentPhoto(){
+
+    const image =
+        $("currentPhoto");
+
+
+    const teacher =
+        teachers[current];
+
+
+    if(
+        teacher &&
+        teacher.photoURL
+    ){
+
+        image.src =
+            teacher.photoURL;
+
+        image.style.display =
+            "block";
+
+    }
+    else{
+
+        image.style.display =
+            "none";
+
+        image.removeAttribute(
+            "src"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   NEXT
+========================================================= */
+
+function updateNext(){
+
+    const next =
+        teachers[current + 1];
+
+
+    if(next){
+
+        $("nextName")
+            .textContent =
+            next.name;
+
+
+        $("nextSong")
+            .textContent =
+            "🎵 " +
+            (
+                next.songTitle ||
+                next.fileName ||
+                "No song"
+            );
+
+    }
+    else{
+
+        $("nextName")
+            .textContent =
+            "End of program";
+
+
+        $("nextSong")
+            .textContent =
+            "No more teachers";
+
+    }
+
+}
+
+
+/* =========================================================
+   STAGE
+========================================================= */
+
+function updateStage(){
+
+    const teacher =
+        teachers[current];
+
+
+    $("stageName")
+        .textContent =
+        teacher?.name || "—";
+
+
+    $("stageRole")
+        .textContent =
+        teacher?.role || "—";
+
+
+    $("stageSong")
+        .textContent =
+        "🎵 " +
+        (
+            teacher?.songTitle ||
+            teacher?.fileName ||
+            "—"
+        );
+
+
+    const image =
+        $("stagePhoto");
+
+
+    if(
+        teacher &&
+        teacher.photoURL
+    ){
+
+        image.src =
+            teacher.photoURL;
+
+        image.style.display =
+            "block";
+
+    }
+    else{
+
+        image.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* =========================================================
+   LOAD CURRENT
+========================================================= */
+
+function loadCurrent(
+    autoplay=false
+){
+
+    audio.pause();
+
+    audio.currentTime =
+        0;
+
+
+    const teacher =
+        teachers[current];
+
+
+    if(!teacher){
+
+        $("currentName")
+            .textContent =
+            "No teacher added";
+
+
+        $("currentRole")
+            .textContent =
+            "Add teachers to begin.";
+
+
+        $("songTitle")
+            .textContent =
+            "No song selected";
+
+
+        $("audioName")
+            .textContent =
+            "Choose a song.";
+
+
+        $("bar")
+            .style.width =
+            "0%";
+
+
+        updateNext();
+
+        fillEditor();
+
+        updateCurrentPhoto();
+
+        updateStage();
+
+        return;
+
+    }
+
+
+    $("currentName")
+        .textContent =
+        teacher.name;
+
+
+    $("currentRole")
+        .textContent =
+        teacher.role ||
+        "Teacher";
+
+
+    $("songTitle")
+        .textContent =
+        teacher.songTitle ||
+        teacher.fileName ||
+        "No song selected";
+
+
+    $("audioName")
+        .textContent =
+        teacher.fileName
+        ? "🎵 " + teacher.fileName
+        : "No audio selected";
+
+
+    updateCurrentPhoto();
+
+    updateNext();
+
+    fillEditor();
+
+    updateStage();
+
+
+    /*
+       Load song
+    */
+
+    if(
+        teacher.audioURL
+    ){
+
+        audio.src =
+            teacher.audioURL;
+
+        audio.load();
+
+    }
+    else{
+
+        audio.removeAttribute(
+            "src"
+        );
+
+    }
+
+
+    renderList();
+
+
+    /*
+       DIRECT PLAY
+    */
+
+    if(
+        autoplay &&
+        teacher.audioURL
+    ){
+
+        /*
+           Metadata may not be loaded yet.
+           onloadedmetadata will start at
+           selected start time.
+        */
+
+        audio.play()
+            .catch(
+                () => {
+
+                    toast(
+                        "Browser blocked autoplay — press PLAY"
+                    );
+
+                }
+            );
+
+    }
+
+}
+
+
+/* =========================================================
+   ADD MODAL
+========================================================= */
+
+$("addBtn").onclick =
+function(){
+
+    $("modal")
+        .classList
+        .add("show");
+
+    $("newName").focus();
+
+};
+
+
+$("cancelAdd").onclick =
+function(){
+
+    $("modal")
+        .classList
+        .remove("show");
+
+};
+
+
+/* =========================================================
+   CREATE TEACHER
+========================================================= */
+
+$("createTeacher").onclick =
+function(){
+
+    const name =
+        $("newName")
+        .value
+        .trim();
+
+
+    if(!name){
+
+        toast(
+            "Enter teacher name"
+        );
+
+        return;
+
+    }
+
+
+    const audioFile =
+        $("newSongFile")
+        .files[0];
+
+
+    const photoFile =
+        $("newPhotoFile")
+        .files[0];
+
+
+    const teacher = {
+
+        name:name,
+
+        role:
+            $("newRole")
+            .value
+            .trim(),
+
+        songTitle:
+            $("newSongTitle")
+            .value
+            .trim(),
+
+        fileName:
+            audioFile
+            ? audioFile.name
+            : "",
+
+        audioURL:
+            audioFile
+            ? URL.createObjectURL(
+                audioFile
+            )
+            : "",
+
+        photoURL:
+            photoFile
+            ? URL.createObjectURL(
+                photoFile
+            )
+            : "",
+
+        /* Actual uploaded files are kept for permanent storage. */
+        audioBlob:
+            audioFile || null,
+
+        photoBlob:
+            photoFile || null,
+
+        start:
+            Math.max(
+                0,
+                Number(
+                    $("newStartTime")
+                    .value || 0
+                )
+            ),
+
+        end:
+            Math.max(
+                0,
+                Number(
+                    $("newEndTime")
+                    .value || 0
+                )
+            )
+
+    };
+
+
+    teachers.push(
+        teacher
+    );
+
+
+    current =
+        teachers.length - 1;
+
+
+    save();
+
+
+    $("modal")
+        .classList
+        .remove("show");
+
+
+    /*
+       Clear
+    */
+
+    $("newName").value = "";
+
+    $("newRole").value = "";
+
+    $("newSongTitle").value = "";
+
+    $("newSongFile").value = "";
+
+    $("newPhotoFile").value = "";
+
+    $("newStartTime").value = 0;
+
+    $("newEndTime").value = 0;
+
+
+    renderList();
+
+    loadCurrent(false);
+
+
+    toast(
+        "Teacher added"
+    );
+
+};
+
+
+/* =========================================================
+   SAVE CURRENT
+========================================================= */
+
+$("saveBtn").onclick =
+function(){
+
+    if(!teachers.length)
+        return;
+
+
+    const teacher =
+        teachers[current];
+
+
+    teacher.name =
+        $("editName")
+        .value
+        .trim() ||
+        "Unnamed Teacher";
+
+
+    teacher.role =
+        $("editRole")
+        .value
+        .trim();
+
+
+    teacher.songTitle =
+        $("editSongTitle")
+        .value
+        .trim();
+
+
+    teacher.start =
+        Math.max(
+            0,
+            Number(
+                $("startTime")
+                .value || 0
+            )
+        );
+
+
+    teacher.end =
+        Math.max(
+            0,
+            Number(
+                $("endTime")
+                .value || 0
+            )
+        );
+
+
+    const song =
+        $("songFile")
+        .files[0];
+
+
+    if(song){
+
+        teacher.fileName =
+            song.name;
+
+
+        teacher.audioURL =
+            URL.createObjectURL(
+                song
+            );
+
+        teacher.audioBlob =
+            song;
+
+    }
+
+
+    const photo =
+        $("photoFile")
+        .files[0];
+
+
+    if(photo){
+
+        teacher.photoURL =
+            URL.createObjectURL(
+                photo
+            );
+
+        teacher.photoBlob =
+            photo;
+
+    }
+
+
+    $("songFile").value =
+        "";
+
+
+    $("photoFile").value =
+        "";
+
+
+    save();
+
+    renderList();
+
+    loadCurrent(false);
+
+
+    toast(
+        "Teacher saved"
+    );
+
+};
+
+
+/* =========================================================
+   DELETE
+========================================================= */
+
+$("deleteBtn").onclick =
+function(){
+
+    if(!teachers.length)
+        return;
+
+
+    const name =
+        teachers[current].name;
+
+
+    if(
+        !confirm(
+            "Delete " +
+            name +
+            "?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    teachers.splice(
+        current,
+        1
+    );
+
+
+    current =
+        Math.min(
+            current,
+            Math.max(
+                0,
+                teachers.length - 1
+            )
+        );
+
+
+    save();
+
+    loadCurrent(false);
+
+    renderList();
+
+
+    toast(
+        "Teacher deleted"
+    );
+
+};
+
+
+/* =========================================================
+   PLAY
+========================================================= */
+
+$("playBtn").onclick =
+function(){
+
+    if(!teachers.length)
+        return;
+
+
+    const teacher =
+        teachers[current];
+
+
+    if(!teacher.audioURL){
+
+        toast(
+            "No song selected"
+        );
+
+        return;
+
+    }
+
+
+    if(audio.paused){
+
+        const range =
+            getRange(
+                teacher
+            );
+
+
+        if(
+            audio.currentTime <
+            range.start ||
+            (
+                range.end > 0 &&
+                audio.currentTime >=
+                range.end
+            )
+        ){
+
+            audio.currentTime =
+                range.start;
+
+        }
+
+
+        audio.play()
+            .catch(
+                () => {
+
+                    toast(
+                        "Press PLAY again"
+                    );
+
+                }
+            );
+
+    }
+    else{
+
+        audio.pause();
+
+    }
+
+};
+
+
+/* =========================================================
+   STOP
+========================================================= */
+
+$("stopBtn").onclick =
+function(){
+
+    audio.pause();
+
+
+    const range =
+        getRange(
+            teachers[current] || {}
+        );
+
+
+    audio.currentTime =
+        range.start;
+
+
+    $("bar")
+        .style.width =
+        "0%";
+
+};
+
+
+/* =========================================================
+   NEXT
+========================================================= */
+
+$("nextBtn").onclick =
+function(){
+
+    if(!teachers.length)
+        return;
+
+
+    if(
+        current <
+        teachers.length - 1
+    ){
+
+        current++;
+
+        loadCurrent(true);
+
+    }
+    else{
+
+        audio.pause();
+
+        toast(
+            "End of program"
+        );
+
+    }
+
+};
+
+
+/* =========================================================
+   PREVIOUS
+========================================================= */
+
+$("prevBtn").onclick =
+function(){
+
+    if(!teachers.length)
+        return;
+
+
+    current =
+        Math.max(
+            0,
+            current - 1
+        );
+
+
+    loadCurrent(false);
+
+};
+
+
+/* =========================================================
+   VOLUME
+========================================================= */
+
+$("volume").oninput =
+function(){
+
+    audio.volume =
+        Number(
+            this.value
+        );
+
+};
+
+
+audio.volume =
+    .9;
+
+
+/* =========================================================
+   AUDIO METADATA
+========================================================= */
+
+audio.onloadedmetadata =
+function(){
+
+    const teacher =
+        teachers[current];
+
+
+    if(!teacher)
+        return;
+
+
+    const range =
+        getRange(
+            teacher
+        );
+
+
+    audio.currentTime =
+        range.start;
+
+
+    const end =
+        range.end ||
+        audio.duration;
+
+
+    $("duration")
+        .textContent =
+        formatTime(
+            Math.max(
+                0,
+                end -
+                range.start
+            )
+        );
+
+};
+
+
+/* =========================================================
+   TIME UPDATE
+========================================================= */
+
+audio.ontimeupdate =
+function(){
+
+    const teacher =
+        teachers[current];
+
+
+    if(!teacher)
+        return;
+
+
+    const range =
+        getRange(
+            teacher
+        );
+
+
+    /*
+       SELECTED END REACHED
+    */
+
+    if(
+        range.end > 0 &&
+        audio.currentTime >=
+        range.end - .03
+    ){
+
+        audio.pause();
+
+
+        audio.currentTime =
+            range.start;
+
+
+        /*
+           AUTOMATIC NEXT
+        */
+
+        if(
+            current <
+            teachers.length - 1
+        ){
+
+            current++;
+
+            loadCurrent(true);
+
+        }
+        else{
+
+            $("bar")
+                .style.width =
+                "100%";
+
+
+            toast(
+                "End of program"
+            );
+
+        }
+
+
+        return;
+
+    }
+
+
+    const end =
+        range.end ||
+        audio.duration;
+
+
+    const length =
+        end -
+        range.start;
+
+
+    let percent = 0;
+
+
+    if(length > 0){
+
+        percent =
+            (
+                (
+                    audio.currentTime -
+                    range.start
+                )
+                /
+                length
+            ) * 100;
+
+    }
+
+
+    percent =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                percent
+            )
+        );
+
+
+    $("bar")
+        .style.width =
+        percent +
+        "%";
+
+
+    $("curTime")
+        .textContent =
+        formatTime(
+            audio.currentTime -
+            range.start
+        );
+
+
+    $("duration")
+        .textContent =
+        formatTime(
+            end -
+            range.start
+        );
+
+};
+
+
+/* =========================================================
+   PLAY ICON
+========================================================= */
+
+audio.onplay =
+function(){
+
+    $("playBtn")
+        .textContent =
+        "⏸";
+
+
+    renderList();
+
+};
+
+
+audio.onpause =
+function(){
+
+    $("playBtn")
+        .textContent =
+        "▶";
+
+
+    renderList();
+
+};
+
+
+/* =========================================================
+   AUDIO ENDED
+========================================================= */
+
+audio.onended =
+function(){
+
+    if(
+        current <
+        teachers.length - 1
+    ){
+
+        current++;
+
+        loadCurrent(true);
+
+    }
+    else{
+
+        toast(
+            "End of program"
+        );
+
+    }
+
+};
+
+
+/* =========================================================
+   STAGE MODE
+========================================================= */
+
+$("stageBtn").onclick =
+function(){
+
+    $("stage")
+        .classList
+        .add("show");
+
+
+    updateStage();
+
+
+    if(
+        document.documentElement
+            .requestFullscreen
+    ){
+
+        document.documentElement
+            .requestFullscreen()
+            .catch(
+                () => {}
+            );
+
+    }
+
+};
+
+
+$("closeStage").onclick =
+function(){
+
+    $("stage")
+        .classList
+        .remove("show");
+
+
+    if(
+        document.exitFullscreen
+    ){
+
+        document.exitFullscreen()
+            .catch(
+                () => {}
+            );
+
+    }
+
+};
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+$("resetBtn").onclick =
+function(){
+
+    if(
+        !confirm(
+            "Reset the complete program?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    teachers = [];
+
+    current = 0;
+
+
+    save();
+    mediaClear();
+
+
+    audio.pause();
+
+    audio.removeAttribute(
+        "src"
+    );
+
+
+    renderList();
+
+    loadCurrent(false);
+
+
+    toast(
+        "Program reset"
+    );
+
+};
+
+
+/* =========================================================
+   EXPORT
+========================================================= */
+
+$("exportBtn").onclick =
+function(){
+
+    const data =
+        teachers.map(
+            teacher => ({
+
+                name:
+                    teacher.name,
+
+                role:
+                    teacher.role,
+
+                songTitle:
+                    teacher.songTitle,
+
+                fileName:
+                    teacher.fileName,
+
+                start:
+                    teacher.start || 0,
+
+                end:
+                    teacher.end || 0
+
+            })
+        );
+
+
+    const blob =
+        new Blob(
+            [
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                )
+            ],
+            {
+                type:
+                    "application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const a =
+        document.createElement("a");
+
+
+    a.href =
+        url;
+
+
+    a.download =
+        "YART_Teacher_Day_Program.json";
+
+
+    a.click();
+
+
+    URL.revokeObjectURL(
+        url
+    );
+
+
+    toast(
+        "Program exported"
+    );
+
+};
+
+
+/* =========================================================
+   IMPORT
+========================================================= */
+
+$("importBtn").onclick =
+function(){
+
+    $("importFile").click();
+
+};
+
+
+$("importFile").onchange =
+function(event){
+
+    const file =
+        event.target.files[0];
+
+
+    if(!file)
+        return;
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+    function(){
+
+        try{
+
+            const imported =
+                JSON.parse(
+                    reader.result
+                );
+
+
+            if(
+                !Array.isArray(
+                    imported
+                )
+            ){
+
+                throw new Error();
+
+            }
+
+
+            teachers =
+                imported.map(
+                    teacher => ({
+
+                        name:
+                            teacher.name ||
+                            "Unnamed Teacher",
+
+                        role:
+                            teacher.role ||
+                            "",
+
+                        songTitle:
+                            teacher.songTitle ||
+                            "",
+
+                        fileName:
+                            teacher.fileName ||
+                            "",
+
+                        start:
+                            Number(
+                                teacher.start || 0
+                            ),
+
+                        end:
+                            Number(
+                                teacher.end || 0
+                            ),
+
+                        audioURL:"",
+                        photoURL:""
+
+                    })
+                );
+
+
+            current = 0;
+
+
+            save();
+
+            renderList();
+
+            loadCurrent(false);
+
+
+            toast(
+                "Program imported"
+            );
+
+        }
+        catch{
+
+            toast(
+                "Invalid program file"
+            );
+
+        }
+
+    };
+
+
+    reader.readAsText(
+        file
+    );
+
+
+    event.target.value =
+        "";
+
+};
+
+
+/* =========================================================
+   KEYBOARD
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        const tag =
+            document.activeElement
+                ?.tagName;
+
+
+        /*
+           Don't trigger shortcuts
+           while typing.
+        */
+
+        if(
+            tag === "INPUT" ||
+            tag === "TEXTAREA"
+        ){
+
+            return;
+
+        }
+
+
+        if(
+            $("modal")
+                .classList
+                .contains("show")
+        ){
+
+            return;
+
+        }
+
+
+        if(
+            event.code ===
+            "Space"
+        ){
+
+            event.preventDefault();
+
+            $("playBtn").click();
+
+        }
+
+
+        if(
+            event.key ===
+            "ArrowRight"
+        ){
+
+            event.preventDefault();
+
+            $("nextBtn").click();
+
+        }
+
+
+        if(
+            event.key ===
+            "ArrowLeft"
+        ){
+
+            event.preventDefault();
+
+            $("prevBtn").click();
+
+        }
+
+
+        if(
+            event.key ===
+            "Escape"
+        ){
+
+            if(
+                $("stage")
+                    .classList
+                    .contains("show")
+            ){
+
+                $("closeStage").click();
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+(async function(){
+    try{
+        await openMediaDB();
+        await restoreMedia();
+    }catch(error){
+        console.error("Storage initialization failed:", error);
+    }
+
+    renderList();
+    loadCurrent(false);
+})();
+
+</script>
+
+</body>
+</html>
